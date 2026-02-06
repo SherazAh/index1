@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry My Pookie ❤️</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9ec4, #ff4d6d);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      color: white;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .forgive {
+      background: #fff;
+      color: #ff4d6d;
+      font-weight: 600;
+    }
+
+    .forgive:hover {
+      transform: scale(1.1);
+      background: #ffe6ec;
+    }
+
+    .no {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      position: absolute;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    .hearts span {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0) scale(0.5); opacity: 0;}
+      50% {opacity: 1;}
+      100% {transform: translateY(-110vh) scale(1.2); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Sorry KANWAL ZAHRA 🥺❤️</h1>
+    <h2>Please Forgive Me</h2>
+    <p>
+      MADAM GGGGGGGGGGGGGGGGGG… 💔<br><br>
+      MY PYARI MADAM G, ME GADHAAAAA… 🥺<br><br>
+      Please please please keep forgiving me.
+      I'm cute donkey MY MADAM G 🫏❤️<br><br>
+      MAAAFYYYY  PLEASE PLEASEEEEEEEEEEEEEEEEEEEEEEEEEEE… 🥺
+    </p>
+
+    <button class="btn forgive" onclick="forgive()">Forgive Me ❤️</button>
+    <button class="btn no" id="noBtn">Still Angry 😤</button>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function forgive() {
+      alert("MERY MADAM QUEEN 👑❤️");
+    }
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
